@@ -83,6 +83,19 @@ public class Local {
         Setor novoSetor = new Setor(nome, capacidade, adicionalPreco);
         this.setores.add(novoSetor);
     }
+    public void adicionarSetor(Setor setor) {
+    if (setor == null) {
+        throw new RegraNegocioException("O setor não pode ser nulo.");
+    }
+    int somaCapacidades = 0;
+    for (Setor s : this.setores) {
+        somaCapacidades += s.getCapacidade();
+    }
+    if (somaCapacidades + setor.getCapacidade() > this.capacidadeTotal) {
+        throw new RegraNegocioException("A soma das capacidades dos setores não pode exceder a capacidade total do local.");
+    }
+    this.setores.add(setor);
+}
 
     public String toString() {
         return nome + " (Capacidade: " + capacidadeTotal + ")";
