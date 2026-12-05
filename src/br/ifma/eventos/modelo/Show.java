@@ -32,6 +32,7 @@ public class Show extends Evento {
         return "SHOW";
     }
 
+    @Override 
     public int getCapacidadeMaxima() {
         if (getLocal().getSetores().isEmpty()) {
             return getLocal().getCapacidadeTotal();
