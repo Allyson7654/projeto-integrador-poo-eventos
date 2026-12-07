@@ -48,7 +48,7 @@ public class PainelLocais extends JPanel {
 
         JPanel formLocal = new JPanel(new GridLayout(4, 2, 5, 5));
         formLocal.setBorder(BorderFactory.createTitledBorder("Novo Local"));
-        formLocal.add(new JLabel(" Nome do Local:"));
+        formLocal.add(new JLabel("Nome do Local:"));
         formLocal.add(txtNomeLocal);
         formLocal.add(new JLabel("Endereço:"));
         formLocal.add(txtEndereco);
@@ -61,7 +61,7 @@ public class PainelLocais extends JPanel {
         formLocal.add(btnLimpar);
 
          JPanel formSetor = new JPanel(new GridLayout(4, 2, 5, 5));
-         formSetor.setBorder(BorderFactory.createTitledBorder("Adiciona Setores ao Local (Opcional)"));
+         formSetor.setBorder(BorderFactory.createTitledBorder("Adicionar Setores ao Local (Opcional)"));
          formSetor.add(new JLabel("Nome do Setor:"));
          formSetor.add(txtNomeSetor);
          formSetor.add(new JLabel("Capacidade do Setor:"));
