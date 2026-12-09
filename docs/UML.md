@@ -225,6 +225,7 @@ classDiagram
             +listarIngressosPorEvento(int eventoId) List~Ingresso~
             +listarTodosIngressos() List~Ingresso~
             +realizarCheckIn(String codigoIngresso, int eventoId) Ingresso
+            +gerarResumo(Relatavel objeto) String
             +gerarRelatorioEvento(int eventoId) String
             +gerarRelatorioPeriodo(LocalDateTime inicio, LocalDateTime fim) String
         }
@@ -363,6 +364,9 @@ classDiagram
 
     Relatavel <|.. Evento
     Relatavel <|.. Ingresso
+
+    AgendaCulturalService ..> Cancelavel
+    AgendaCulturalService ..> Relatavel
 
 
     %% ASSOCIACOES & COMPOSICAO
