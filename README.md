@@ -20,7 +20,7 @@ O sistema substitui o controle manual em papel na gestão de eventos culturais, 
 * **Encapsulamento e validação de estado:** atributos privados com validações nos construtores e *setters*.
 * **Composição e agregação:** `Local` compõe `Setor`; `Evento` agrega `Local`; `Ingresso` referencia `Evento`, `Participante` e `Setor`.
 * **Herança e classes abstratas:** `Evento` (`Show`, `Palestra`, `Oficina`) e `Ingresso` (`IngressoInteira`, `IngressoMeia`, `IngressoCortesia`).
-* **Interfaces e polimorfismo:** `Cancelavel` (implementada por `Evento` e `Ingresso`) e `Exibivel` (implementada por `Evento` e `Ingresso`).
+* **Interfaces e polimorfismo:** `Cancelavel` (implementada por `Evento` e `Ingresso`) e `Relatavel` (implementada por `Evento` e `Ingresso`).
 * **Exceções personalizadas:** `RegraNegocioException` (não verificada) para violações de domínio e `PersistenciaException` (verificada) para falhas de acesso ao banco.
 * **Separação em camadas:** `modelo`, `excecao`, `persistencia`, `servico` e `visao`.
 
@@ -35,7 +35,7 @@ projeto-integrador-poo-eventos/
 ├── lib/                        # Driver JDBC do SQLite (sqlite-jdbc)
 └── src/br/ifma/eventos/
     ├── excecao/                # RegraNegocioException, PersistenciaException
-    ├── modelo/                 # Entidades, classes abstratas e interfaces (Exibivel, Cancelavel)
+    ├── modelo/                 # Entidades, classes abstratas e interfaces (Relatavel, Cancelavel)
     ├── persistencia/           # ConexaoSQLite, LocalDAO, ParticipanteDAO, EventoDAO, IngressoDAO
     ├── servico/                # AgendaCulturalService
     └── visao/                  # TelaPrincipal, PainelLocais, PainelEventos, PainelBilheteria, PainelCheckIn, PainelRelatorios
