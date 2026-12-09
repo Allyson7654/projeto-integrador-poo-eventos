@@ -1,17 +1,26 @@
 package br.ifma.eventos.persistencia;
+import br.ifma.eventos.excecao.PersistenciaException;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.sql.Statement;
-import br.ifma.eventos.excecao.PersistenciaException;
 
 public class ConexaoSQLite {
 
     private static final String URL = "jdbc:sqlite:agenda_cultural.db";
-
+    
     public static Connection conectar() throws PersistenciaException {
-        try{
-            return DriverManager.getConnection(URL);
+        try {
+            Connection conn = DriverManager.getConnection(URL);
+
+            try (Statement stmt = conn.createStatement()) {
+                stmt.execute("PRAGMA foreign_keys = ON;");
+            } catch (SQLException e) {
+                conn.close();
+                throw e;
+            }
+
+            return conn;
         } catch (SQLException e) {
             throw new PersistenciaException("Erro ao conectar ao banco de dados SQLite.", e);
         }
@@ -74,7 +83,6 @@ public class ConexaoSQLite {
             + ");";
 
         try (Connection conn = conectar(); Statement stmt = conn.createStatement()) {
-            stmt.execute("PRAGMA foreign_keys = ON;");
             stmt.execute(sqlLocais);
             stmt.execute(sqlSetores);
             stmt.execute(sqlParticipantes);
