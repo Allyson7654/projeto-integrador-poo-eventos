@@ -1,11 +1,8 @@
 package br.ifma.eventos.servico;
 
-import java.time.LocalDateTime;
-import java.util.List;
-import java.util.UUID;
-
 import br.ifma.eventos.excecao.PersistenciaException;
 import br.ifma.eventos.excecao.RegraNegocioException;
+import br.ifma.eventos.modelo.Cancelavel;
 import br.ifma.eventos.modelo.Evento;
 import br.ifma.eventos.modelo.Ingresso;
 import br.ifma.eventos.modelo.IngressoCortesia;
@@ -14,12 +11,16 @@ import br.ifma.eventos.modelo.IngressoMeia;
 import br.ifma.eventos.modelo.Local;
 import br.ifma.eventos.modelo.Oficina;
 import br.ifma.eventos.modelo.Participante;
+import br.ifma.eventos.modelo.Relatavel;
 import br.ifma.eventos.modelo.Setor;
 import br.ifma.eventos.persistencia.ConexaoSQLite;
 import br.ifma.eventos.persistencia.EventoDAO;
 import br.ifma.eventos.persistencia.IngressoDAO;
 import br.ifma.eventos.persistencia.LocalDAO;
 import br.ifma.eventos.persistencia.ParticipanteDAO;
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.UUID;
 
 public class AgendaCulturalService {
 
@@ -91,7 +92,8 @@ public class AgendaCulturalService {
         if (evento == null) {
             throw new RegraNegocioException("Evento não encontrado.");
         }
-        evento.cancelar(LocalDateTime.now());
+        Cancelavel cancelavel = evento;
+        cancelavel.cancelar(LocalDateTime.now());
         eventoDAO.atualizar(evento);
     }
 
@@ -155,7 +157,8 @@ public class AgendaCulturalService {
         if (ingresso == null) {
             throw new RegraNegocioException("Ingresso não encontrado para o código informado.");
         }
-        double reembolso = ingresso.cancelar(dataCancelamento);
+        Cancelavel cancelavel = ingresso;
+        double reembolso = cancelavel.cancelar(dataCancelamento);
         ingressoDAO.atualizar(ingresso);
         return reembolso;
     }
@@ -181,6 +184,10 @@ public class AgendaCulturalService {
         ingresso.realizarCheckIn(evento);
         ingressoDAO.atualizar(ingresso);
         return ingresso;
+    }
+
+    public String gerarResumo(Relatavel objeto) {
+        return objeto.gerarResumo();
     }
 
     public String gerarRelatorioEvento(int eventoId) throws PersistenciaException {
@@ -220,7 +227,7 @@ public class AgendaCulturalService {
         double ocupacao = (capacidadeMaxima > 0) ? (ativos * 100.0 / capacidadeMaxima) : 0.0;
 
         return "=== RELATÓRIO DO EVENTO ===\n"
-                + evento.gerarResumo() + "\n"
+                + gerarResumo(evento) + "\n"
                 + String.format("Ocupação: %d / %d (%.1f%%)\n", ativos, capacidadeMaxima, ocupacao)
                 + String.format("Check-ins realizados: %d | Cancelados: %d\n", usados, cancelados)
                 + String.format("Arrecadação Bruta: R$ %.2f\n", arrecadacaoBruta)
